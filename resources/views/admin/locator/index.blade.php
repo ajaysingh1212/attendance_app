@@ -38,8 +38,22 @@
 #locator-dashboard .stat{font-size:27px;font-weight:750;margin-top:7px;color:#172b42;letter-spacing:-.5px}
 #locator-dashboard section{padding:18px}
 #locator-dashboard select,#locator-dashboard button{font:inherit;border:1px solid #dbe4ed;border-radius:10px;background:#fff;color:inherit}
-#locator-dashboard .employee-picker{width:100%;max-width:340px;height:39px;padding:7px 34px 7px 11px;font-size:13px;font-weight:650;box-shadow:0 2px 7px rgba(24,43,64,.035)}
+#locator-dashboard .employee-picker-shell{position:relative;width:100%;max-width:340px}
+#locator-dashboard .employee-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:39px;padding:7px 11px;font-size:13px;font-weight:650;text-align:left;color:#111827;box-shadow:0 2px 7px rgba(24,43,64,.035)}
 #locator-dashboard .employee-picker:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+#locator-dashboard .employee-picker-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#locator-dashboard .employee-picker-status,#locator-dashboard .employee-option-status{flex:0 0 auto;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:750;white-space:nowrap}
+#locator-dashboard .status-online{background:#dcfce7;color:#166534}
+#locator-dashboard .status-offline{background:#fee2e2;color:#991b1b}
+#locator-dashboard .status-no-data{background:#fef3c7;color:#854d0e}
+#locator-dashboard .employee-picker-chevron{flex:0 0 auto;color:#718096;font-size:11px}
+#locator-dashboard .employee-options{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:25;max-height:300px;overflow-y:auto;padding:5px;background:#fff;border:1px solid #dfe7f1;border-radius:11px;box-shadow:0 12px 28px rgba(24,43,64,.16)}
+#locator-dashboard .employee-options[hidden]{display:none}
+#locator-dashboard .employee-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:38px;padding:7px 9px;border:0!important;border-radius:7px;background:transparent!important;color:#111827!important;text-align:left;font-size:12px}
+#locator-dashboard .employee-option:hover,#locator-dashboard .employee-option:focus{outline:0;background:#f1f5ff!important}
+#locator-dashboard .employee-option[aria-selected="true"]{background:#eef2ff!important}
+#locator-dashboard .employee-option-label{min-width:0;overflow:hidden;color:#111827;text-overflow:ellipsis;white-space:nowrap}
+#locator-dashboard .employee-option-status{font-size:10px}
 #locator-dashboard button{cursor:pointer}
 #locator-dashboard button:disabled{cursor:not-allowed;opacity:.5}
 #locator-dashboard .employee-code{display:block;margin-top:3px;color:#687b8f;font-size:12px;font-weight:600;letter-spacing:.2px}
@@ -117,7 +131,7 @@
 @media(max-width:900px){#locator-dashboard .map-toolbar{align-items:stretch;flex-direction:column;gap:12px}#locator-dashboard .map-utility-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}#locator-dashboard .map-filter-group{flex:1 1 100%;justify-content:flex-start;max-width:100%}#locator-dashboard .map-picker{width:min(220px,32vw);flex:0 1 220px}}
 @media(max-width:760px){#locator-dashboard .locator-main{padding:13px}#locator-dashboard .locator-header{padding:18px 16px;align-items:flex-start}#locator-dashboard h1{font-size:19px}#locator-dashboard .locator-icon{width:38px;height:38px}#locator-dashboard .connection{padding:7px 9px;font-size:11px}#locator-dashboard #map{height:420px}}
 @media(max-width:760px){#locator-dashboard .route-legend-heading{align-items:flex-start;flex-direction:column}}
-@media(max-width:520px){#locator-dashboard .locator-header{flex-direction:column}#locator-dashboard .map-section{padding:12px}#locator-dashboard .stats{left:10px;right:10px;bottom:10px;gap:7px}#locator-dashboard .card{padding:10px 11px;border-radius:10px}#locator-dashboard .card small{font-size:9px;letter-spacing:0}#locator-dashboard .stat{font-size:21px;margin-top:5px}#locator-dashboard section{padding:14px}#locator-dashboard #map{height:390px}#locator-dashboard .map-toolbar{gap:10px}#locator-dashboard .map-utility-controls{align-items:stretch;flex-direction:column;gap:8px}#locator-dashboard .map-filter-group{align-items:stretch;flex-direction:column;width:100%}#locator-dashboard .map-picker{width:100%;flex:auto}#locator-dashboard .employee-picker{width:100%;max-width:100%}#locator-dashboard .map-history-form{width:100%}#locator-dashboard .history-controls{width:100%}#locator-dashboard .history-date-field{flex:1;min-width:0}#locator-dashboard .history-date-field input{width:100%}#locator-dashboard .live-indicator{align-self:flex-end}#locator-dashboard .show-history{width:auto}#locator-dashboard .route-legend-items{grid-template-columns:1fr}}
+@media(max-width:520px){#locator-dashboard .locator-header{flex-direction:column}#locator-dashboard .map-section{padding:12px}#locator-dashboard .stats{left:10px;right:10px;bottom:10px;gap:7px}#locator-dashboard .card{padding:10px 11px;border-radius:10px}#locator-dashboard .card small{font-size:9px;letter-spacing:0}#locator-dashboard .stat{font-size:21px;margin-top:5px}#locator-dashboard section{padding:14px}#locator-dashboard #map{height:390px}#locator-dashboard .map-toolbar{gap:10px}#locator-dashboard .map-utility-controls{align-items:stretch;flex-direction:column;gap:8px}#locator-dashboard .map-filter-group{align-items:stretch;flex-direction:column;width:100%}#locator-dashboard .map-picker{width:100%;flex:auto}#locator-dashboard .employee-picker-shell{max-width:100%}#locator-dashboard .map-history-form{width:100%}#locator-dashboard .history-controls{width:100%}#locator-dashboard .history-date-field{flex:1;min-width:0}#locator-dashboard .history-date-field input{width:100%}#locator-dashboard .live-indicator{align-self:flex-end}#locator-dashboard .show-history{width:auto}#locator-dashboard .route-legend-items{grid-template-columns:1fr}}
 </style>
 @endsection
 
@@ -136,10 +150,15 @@
                 <div class="map-utility-controls">
                     <div class="map-filter-group">
                         <div class="map-picker">
-                            <label class="map-picker-label" for="employeeSelect"><i class="fas fa-map-marked-alt"></i>Map view</label>
-                            <select id="employeeSelect" class="employee-picker" aria-label="Select employee to view">
-                                <option value="all">All employees</option>
-                            </select>
+                            <label class="map-picker-label" for="employeeSelectButton"><i class="fas fa-map-marked-alt"></i>Map view</label>
+                            <div id="employeePickerShell" class="employee-picker-shell">
+                                <button id="employeeSelectButton" class="employee-picker" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="employeeOptions" aria-label="Select employee to view">
+                                    <span id="employeeSelectLabel" class="employee-picker-name">All employees</span>
+                                    <span id="employeeSelectStatus" class="employee-picker-status" hidden></span>
+                                    <i class="fas fa-chevron-down employee-picker-chevron" aria-hidden="true"></i>
+                                </button>
+                                <div id="employeeOptions" class="employee-options" role="listbox" aria-label="Employees" hidden></div>
+                            </div>
                         </div>
                         <div class="map-history-form">
                             <div class="history-controls">
@@ -204,14 +223,35 @@
         mapsScript.async=true;
         mapsScript.onerror=()=>{$('mapError').textContent='Google Maps could not load.'};
         document.head.append(mapsScript);
-        let devices={},locations={},trips={},selected=null,historyMapVisible=false,historyRequestedDate=null;
+        let devices={},locations={},trips={},selected=null,historyMapVisible=false,historyRequestedDate=null,employeeOptionsOpen=false;
         const obj=v=>v&&typeof v==='object'?v:{};
         const firebaseIds=()=>[...new Set([...Object.keys(devices),...Object.keys(locations)])].sort();
         const ids=()=>[...new Set([...Object.keys(employeeDirectory),...firebaseIds()])].sort();
         const employeeFor=id=>employeeDirectory[String(id).trim().toUpperCase()]||null;
         const online=id=>devices[id]?.activity==='online';
         const hasLiveData=id=>Object.prototype.hasOwnProperty.call(devices,id)||Object.prototype.hasOwnProperty.call(locations,id);
-        const connectionStatus=id=>online(id)?'Online':hasLiveData(id)?'Offline':'No data';
+        const statusKey=id=>online(id)?'online':hasLiveData(id)?'offline':'no-data';
+        const connectionStatus=id=>statusKey(id)==='online'?'Online':statusKey(id)==='offline'?'Offline':'No data';
+        function setEmployeeOptionsOpen(open,focusSelected){
+            const button=$('employeeSelectButton'),options=$('employeeOptions');
+            employeeOptionsOpen=open;
+            options.hidden=!open;
+            button.setAttribute('aria-expanded',String(open));
+            if(open&&focusSelected){
+                const option=options.querySelector('[aria-selected="true"]')||options.querySelector('[role="option"]');
+                option?.focus();
+            }
+        }
+        function handleEmployeeOptionKeydown(event,option){
+            const options=[...$('employeeOptions').querySelectorAll('[role="option"]')],index=options.indexOf(option);
+            let target=null;
+            if(event.key==='ArrowDown')target=options[Math.min(index+1,options.length-1)];
+            else if(event.key==='ArrowUp')target=options[Math.max(index-1,0)];
+            else if(event.key==='Home')target=options[0];
+            else if(event.key==='End')target=options[options.length-1];
+            else if(event.key==='Escape'){event.preventDefault();setEmployeeOptionsOpen(false);$('employeeSelectButton').focus();return}
+            if(target){event.preventDefault();target.focus()}
+        }
         const date=v=>Number(v)>0&&Number.isFinite(new Date(Number(v)).getTime())?new Date(Number(v)).toLocaleString('en-IN'):'—';
         const historyDateFormatter=new Intl.DateTimeFormat('en-US',{timeZone:appTimezone,year:'numeric',month:'2-digit',day:'2-digit'});
         const dateKey=timestamp=>{
@@ -309,23 +349,52 @@
         function renderList(){
             const all=ids(),live=firebaseIds(),n=live.filter(online).length,gpsCount=live.filter(i=>coords(locations[i])).length;
             $('stats').replaceChildren();
-            for(const [label,num,icon] of [['Total devices',all.length,'fas fa-mobile-alt'],['Users online',n,'fas fa-signal'],['Users offline',all.length-n,'fas fa-moon'],['Current GPS locations',gpsCount,'fas fa-map-marker-alt']]){
+            for(const [label,num,icon] of [['Total devices',live.length,'fas fa-mobile-alt'],['Users online',n,'fas fa-signal'],['Users offline',live.length-n,'fas fa-moon'],['Current GPS locations',gpsCount,'fas fa-map-marker-alt']]){
                 const c=make('div',undefined,'card'),caption=make('small');
                 caption.append(make('i',undefined,icon),document.createTextNode(label));
                 c.append(caption,make('div',num,'stat'));$('stats').append(c)
             }
-            const picker=$('employeeSelect'),selectedIds=selected&&!all.includes(selected)?[...all,selected]:all;
-            const allOption=make('option','All employees');allOption.value='all';picker.replaceChildren(allOption);
+            const options=$('employeeOptions'),selectedIds=selected&&!all.includes(selected)?[...all,selected]:all;
+            const addOption=(id,label,status)=>{
+                const option=make('button',undefined,'employee-option');
+                option.type='button';
+                option.setAttribute('role','option');
+                option.setAttribute('aria-selected',String((selected||'all')===id));
+                option.append(make('span',label,'employee-option-label'));
+                if(status)option.append(make('span',status,'employee-option-status status-'+statusKey(id)));
+                option.addEventListener('click',()=>{
+                    setEmployeeOptionsOpen(false);
+                    const nextSelection=id==='all'?null:id;
+                    if(nextSelection!==selected)selectEmployee(nextSelection);
+                    $('employeeSelectButton').focus();
+                });
+                option.addEventListener('keydown',event=>handleEmployeeOptionKeydown(event,option));
+                options.append(option);
+            };
+            options.replaceChildren();
+            addOption('all','All employees',null);
             for(const id of selectedIds){
                 const employee=employeeFor(id);
                 const label=employee?.name
                     ?employee.code?employee.name+' · '+employee.code:employee.name
                     :'Unknown employee · '+id;
-                const option=make('option',label+' · '+connectionStatus(id));
-                option.value=id;
-                picker.append(option)
+                addOption(id,label,connectionStatus(id));
             }
-            picker.value=selected||'all';
+            const employee=selected?employeeFor(selected):null;
+            let selectedLabel='All employees';
+            if(selected){
+                selectedLabel=employee?.name
+                    ?employee.code?employee.name+' · '+employee.code:employee.name
+                    :'Unknown employee · '+selected;
+            }
+            $('employeeSelectLabel').textContent=selectedLabel;
+            const status=$('employeeSelectStatus');
+            status.hidden=!selected;
+            if(selected){
+                status.className='employee-picker-status status-'+statusKey(selected);
+                status.textContent=connectionStatus(selected);
+            }
+            setEmployeeOptionsOpen(employeeOptionsOpen);
         }
         function fields(title,data){
             const h=make('h3',title),g=make('div',undefined,'details');
@@ -499,7 +568,17 @@
             $('error').textContent='';
             renderList();renderDetails();drawMap(true);
         }
-        $('employeeSelect').onchange=()=>selectEmployee($('employeeSelect').value==='all'?null:$('employeeSelect').value);
+        $('employeeSelectButton').addEventListener('click',()=>setEmployeeOptionsOpen(!employeeOptionsOpen,true));
+        $('employeeSelectButton').addEventListener('keydown',event=>{
+            if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+                event.preventDefault();setEmployeeOptionsOpen(true,true);
+            }else if(event.key==='Escape'){
+                setEmployeeOptionsOpen(false);
+            }
+        });
+        document.addEventListener('click',event=>{
+            if(!$('employeePickerShell').contains(event.target))setEmployeeOptionsOpen(false);
+        });
         $('showHistory').onclick=showHistory;
         renderList();renderDetails();
         try{
