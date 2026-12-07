@@ -517,7 +517,7 @@
             for(const id of targets){
                 const q=coords(locations[id]);if(!q)continue;
                 const employee=employeeFor(id);
-                const lastSeen=locations[id]?.timestamp||devices[id]?.last_seen||devices[id]?.last_sync||devices[id]?.timestamp;
+                const lastSeen=devices[id]?.last_seen||devices[id]?.last_sync||devices[id]?.timestamp||locations[id]?.timestamp;
                 const marker=createAvatarMarker(q,employee,online(id),lastSeen,()=>selectEmployee(id));
                 markers.push(marker);bounds.extend(pos(q));count++
             }
