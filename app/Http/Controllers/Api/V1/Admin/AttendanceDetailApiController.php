@@ -133,6 +133,13 @@ class AttendanceDetailApiController extends Controller
             'punch_image' => ['nullable', 'file', 'image', 'max:10240', Rule::requiredIf(in_array($punchTypeForValidation, ['in', 'out'], true))],
         ]);
 
+        if (User::find($request->user_id)?->hasInactiveEmployment()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Attendance cannot be recorded for an inactive employee.',
+            ], 403);
+        }
+
         try {
             $user = User::find($request->user_id);
             $employee = \App\Models\Employee::where('user_id', $request->user_id)->first();
@@ -530,6 +537,13 @@ public function manualAttendance(Request $request)
         'location'  => 'nullable|string',
         'image'     => 'nullable|file|image',
     ]);
+
+    if (User::find($request->user_id)?->hasInactiveEmployment()) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Attendance cannot be recorded for an inactive employee.',
+        ], 403);
+    }
 
     // ✅ Only user 1 and 19 allowed
     $allowedUserIds = [47, 19, 10, 9];

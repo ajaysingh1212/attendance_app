@@ -30,7 +30,7 @@ class AutoMarkAbsentUsers extends Command
     \Log::info("🧾 Already marked users: " . json_encode($alreadyMarked));
     \Log::info("📅 Today is $dayOfWeek, status to mark: $defaultStatus");
 
-    $users = \App\Models\User::whereNotIn('id', $alreadyMarked)->get();
+    $users = \App\Models\User::activeEmployees()->whereNotIn('id', $alreadyMarked)->get();
 
     if ($users->isEmpty()) {
         \Log::info('✅ No new users to mark.');

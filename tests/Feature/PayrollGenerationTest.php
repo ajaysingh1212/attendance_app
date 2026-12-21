@@ -24,7 +24,7 @@ class PayrollGenerationTest extends TestCase
 
         Schema::create('employees', function (Blueprint $t) {
             $t->id(); $t->integer('user_id')->nullable(); $t->integer('office_branch_id')->nullable();
-            $t->date('date_of_joining')->nullable();
+            $t->date('date_of_joining')->nullable(); $t->string('status')->nullable();
             foreach (['basic_salary', 'hra', 'other_allowances', 'deductions'] as $field) $t->decimal($field, 12, 2)->default(0);
             $t->timestamps();
         });
@@ -83,6 +83,40 @@ class PayrollGenerationTest extends TestCase
         $this->assertSame(25.0, (float) $payroll->present_days);
         $this->assertSame(0.5, (float) $payroll->half_days);
         $this->assertSame((float) $payroll->net_salary, (float) $payroll->remaining_salary);
+    }
+
+    public function test_inactive_employees_cannot_generate_or_regenerate_payroll(): void
+    {
+        foreach (['Resigned', 'Terminated', 'Suspended'] as $status) {
+            $employee = Employee::create(['basic_salary' => 30000, 'status' => $status]);
+            $payroll = Payroll::create(['employee_id' => $employee->id, 'month' => 9, 'year' => 2026,
+                'status' => 'Pending', 'net_salary' => 9000, 'remaining_salary' => 9000]);
+            foreach ([null, $payroll] as $existing) {
+                try {
+                    app(PayrollGenerator::class)->save($employee, 9, 2026, $existing);
+                    $this->fail('Inactive employee payroll was allowed.');
+                } catch (ValidationException $e) {
+                    $this->assertArrayHasKey('employee_id', $e->errors());
+                }
+            }
+            $this->assertSame(9000.0, (float) $payroll->fresh()->net_salary);
+        }
+        $this->assertSame(3, Payroll::count());
+    }
+
+    public function test_bulk_regeneration_and_salary_list_exclude_inactive_employees(): void
+    {
+        $active = Employee::create(['basic_salary' => 30000, 'status' => 'Active']);
+        $inactive = Employee::create(['basic_salary' => 30000, 'status' => 'Terminated']);
+        $old = Payroll::create(['employee_id' => $inactive->id, 'month' => 9, 'year' => 2026,
+            'status' => 'Paid', 'net_salary' => 1234, 'remaining_salary' => 0]);
+        $controller = app(\App\Http\Controllers\Admin\PayrollController::class);
+        $controller->generate(new \Illuminate\Http\Request(['month' => 9, 'year' => 2026, 'force' => true]));
+        $this->assertSame(2, Payroll::count());
+        $this->assertSame(1234.0, (float) $old->fresh()->net_salary);
+        $this->assertSame('Paid', $old->fresh()->status);
+        $view = $controller->list(new \Illuminate\Http\Request(['month' => 9, 'year' => 2026]));
+        $this->assertSame([$active->id], $view->getData()['payrolls']->pluck('employee_id')->all());
     }
 
     public function test_current_and_future_months_cannot_be_finalized(): void

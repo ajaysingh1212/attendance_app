@@ -148,8 +148,13 @@ class User extends Authenticatable implements HasMedia
     public function scopeActiveEmployees($query)
     {
         return $query->whereHas('employee', function ($employee) {
-            $employee->where('status', 'Active');
+            $employee->active();
         });
+    }
+
+    public function hasInactiveEmployment(): bool
+    {
+        return $this->employee()->whereIn('status', EmployeeStatusLog::inactiveStatuses())->exists();
     }
 
     public function taskGroups()

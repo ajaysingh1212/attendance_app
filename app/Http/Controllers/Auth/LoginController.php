@@ -28,6 +28,15 @@ class LoginController extends Controller
      */
     protected $redirectTo = RouteServiceProvider::HOME;
 
+    protected function attemptLogin(\Illuminate\Http\Request $request)
+    {
+        $credentials = $this->credentials($request);
+        $credentials[] = fn ($query) => $query->whereDoesntHave('employee', fn ($employee) =>
+            $employee->whereIn('status', \App\Models\EmployeeStatusLog::inactiveStatuses()));
+
+        return $this->guard()->attempt($credentials, $request->boolean('remember'));
+    }
+
     /**
      * Create a new controller instance.
      *

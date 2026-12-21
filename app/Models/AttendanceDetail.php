@@ -107,6 +107,19 @@ class AttendanceDetail extends Model implements HasMedia
     protected static function booted(): void
     {
         static::saving(function (self $attendance) {
+            // Check both links: legacy attendance can contain only a user ID.
+            $inactiveEmployee = Employee::whereIn('status', EmployeeStatusLog::inactiveStatuses())
+                ->where(function ($query) use ($attendance) {
+                    $query->where('id', $attendance->employee_id);
+                    if ($attendance->user_id) {
+                        $query->orWhere('user_id', $attendance->user_id);
+                    }
+                })->exists();
+            if ($inactiveEmployee) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'user_id' => 'Attendance cannot be recorded for an inactive employee.',
+                ]);
+            }
             $attendance->isNewAttendanceSave = !$attendance->exists;
             if ($attendance->exists && $attendance->getRawOriginal('verification_status') === 'suspicious'
                 && ($attendance->isDirty('status') || $attendance->isDirty('verification_status'))
