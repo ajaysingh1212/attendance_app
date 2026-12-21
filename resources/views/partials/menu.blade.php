@@ -108,6 +108,14 @@
                 </ul>
             </li>
         @endcan
+        @if(Auth::user()->is_admin)
+            <li class="c-sidebar-nav-item">
+                <a href="{{ route('admin.locator') }}" class="c-sidebar-nav-link {{ request()->is('admin/locator') ? 'c-active' : '' }}">
+                    <i class="fa-fw fas fa-map-marker-alt c-sidebar-nav-icon"></i>
+                    Locator
+                </a>
+            </li>
+        @endif
         @can('master_data_access')
             <li class="c-sidebar-nav-dropdown {{ request()->is("admin/companies*") ? "c-show" : "" }} {{ request()->is("admin/branches*") ? "c-show" : "" }} {{ request()->is("admin/office-branches*") ? "c-show" : "" }} {{ request()->is("admin/office-areas*") ? "c-show" : "" }}">
                 <a class="c-sidebar-nav-dropdown-toggle" href="#">

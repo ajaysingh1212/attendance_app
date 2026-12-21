@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SalaryIncrementController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\GroupTaskController;
 use App\Http\Controllers\Admin\TaskGroupController;
+use App\Http\Controllers\Admin\LocatorController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -29,6 +30,7 @@ Auth::routes();
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'middleware' => ['auth']], function () {
     Route::get('/', 'HomeController@index')->name('home');
+    Route::get('locator', [LocatorController::class, 'index'])->name('locator');
     // Permissions
     Route::delete('permissions/destroy', 'PermissionsController@massDestroy')->name('permissions.massDestroy');
     Route::post('permissions/parse-csv-import', 'PermissionsController@parseCsvImport')->name('permissions.parseCsvImport');
