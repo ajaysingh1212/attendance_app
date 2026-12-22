@@ -78,6 +78,7 @@ public function generate(Request $request)
     try {
         DB::transaction(function () use ($request, $month, $year, $generator) {
             $existing = Payroll::where('month', $month)->where('year', $year)
+                ->whereHas('employee', fn ($query) => $query->active())
                 ->lockForUpdate()->get();
 
             if (!$request->boolean('force') && $existing->isNotEmpty()) {
@@ -95,12 +96,7 @@ public function generate(Request $request)
             }
 
             $existing = $existing->keyBy('employee_id');
-            // Include existing employees even if their status changed since generation.
-            $employees = Employee::where(function ($query) use ($existing) {
-                $query->whereNotIn('status', ['Resigned', 'Terminated', 'Suspended'])
-                    ->orWhereNull('status')
-                    ->orWhereIn('id', $existing->keys());
-            })->get();
+            $employees = Employee::active()->get();
 
             foreach ($employees as $employee) {
                 $generator->save($employee, $month, $year, $existing->get($employee->id));
@@ -219,6 +215,7 @@ public function manualAdjustmentUpdate(Request $request, $payrollId)
         $year = $request->year ?? now()->year;
 
         $payrolls = Payroll::with(['employee.officeBranch', 'officeBranch'])
+            ->whereHas('employee', fn ($query) => $query->active())
             ->where('month', $month)
             ->where('year', $year)
             ->get();

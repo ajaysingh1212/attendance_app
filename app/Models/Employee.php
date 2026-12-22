@@ -82,4 +82,12 @@ public function payrollAdjustments()
         return !in_array($this->status, \App\Models\EmployeeStatusLog::inactiveStatuses());
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where(function ($query) {
+            $query->whereNotIn('status', EmployeeStatusLog::inactiveStatuses())
+                ->orWhereNull('status');
+        });
+    }
+
 }

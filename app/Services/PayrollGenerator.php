@@ -37,6 +37,11 @@ class PayrollGenerator
     public function save(Employee $employee, int $month, int $year, ?Payroll $payroll = null): Payroll
     {
         $this->assertCompletedMonth($month, $year);
+        if (!$employee->isActive()) {
+            throw ValidationException::withMessages([
+                'employee_id' => 'Payroll cannot be generated for an inactive employee.',
+            ]);
+        }
         if ($payroll && !$this->canRecalculate($payroll)) {
             throw ValidationException::withMessages([
                 'month' => 'Paid, partially paid or manually adjusted payroll cannot be regenerated automatically.',

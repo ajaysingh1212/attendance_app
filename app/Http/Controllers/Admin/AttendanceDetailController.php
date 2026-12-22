@@ -45,7 +45,7 @@ class AttendanceDetailController extends Controller
         );
 
         $users = auth()->user()->is_admin
-            ? User::whereHas('employee')->orderBy('name')->get()
+            ? User::activeEmployees()->orderBy('name')->get()
             : null;
         $defaultUserId = auth()->user()->is_admin
             ? ($users->first()?->id ?? auth()->id())
@@ -303,7 +303,7 @@ class AttendanceDetailController extends Controller
         $isAdmin  = $authUser->roles->contains('title', 'Admin');
 
         $users = $isAdmin
-            ? User::pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '')
+            ? User::activeEmployees()->pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '')
             : collect([$authUser->id => $authUser->name]);
 
         $today           = now()->format('Y-m-d');
@@ -457,7 +457,7 @@ class AttendanceDetailController extends Controller
     {
         abort_unless(auth()->user()->is_admin, Response::HTTP_FORBIDDEN, 'Only admins can edit attendance.');
         abort_if(Gate::denies('attendance_detail_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
-        $users = User::pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '');
+        $users = User::activeEmployees()->pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '');
         $attendanceDetail->load('user');
         return view('admin.attendanceDetails.edit', compact('attendanceDetail', 'users'));
     }

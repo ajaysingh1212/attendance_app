@@ -99,7 +99,7 @@ class UsersApiController extends Controller
 
     $user = Auth::user();
 
-    if ($user->status == '0') {
+    if ($user->status == '0' || $user->hasInactiveEmployment()) {
         Auth::logout();
         return response()->json(['message' => 'Your account is inactive. Please contact admin.'], 403);
     }
