@@ -148,12 +148,12 @@ class AttendanceDetailApiController extends Controller
             $userStatus = strtoupper(trim((string) $request->input('user_status', '')));
             $now = now();
 
-            if ($punchType === 'in' && $now->hour >= 18) {
+            if ($punchType === 'in' && $now->format('H:i') >= '13:45') {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Punch In is not allowed after 2:00 PM.',
+                    'message' => 'Punch In is not allowed from 1:45 PM onwards.',
                 ], 422);
-            }
+            }                                                               
 
             $todayDate = $now->format('Y-m-d');
             $attendance = AttendanceDetail::where('user_id', $request->user_id)
